@@ -1,0 +1,49 @@
+<!-- 笔记列表页 -->
+<view class="page-container">
+  <!-- 分类筛选 -->
+  <view class="filter-bar">
+    <scroll-view scroll-x class="filter-scroll">
+      <view
+        class="filter-tag {{activeCategory === item ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="*this"
+        data-category="{{item}}"
+        bindtap="onFilterCategory"
+      >
+        {{item}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 笔记列表 -->
+  <view class="section" wx:if="{{filteredNotes.length > 0}}">
+    <view
+      class="note-card"
+      wx:for="{{filteredNotes}}"
+      wx:key="id"
+      bindtap="onNoteDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="note-header flex-between">
+        <text class="note-category {{item.categoryClass}}">{{item.category}}</text>
+        <text class="note-time">{{item.timeDisplay}}</text>
+      </view>
+      <text class="note-title">{{item.title}}</text>
+      <text class="note-preview">{{item.preview}}</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">{{notes.length === 0 ? '还没有任何笔记' : '该分类下暂无笔记'}}</text>
+    <view class="empty-action">
+      <button class="btn btn-primary empty-btn" bindtap="onAdd">写一篇笔记</button>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+
+  <!-- FAB -->
+  <view class="fab" bindtap="onAdd">+</view>
+</view>

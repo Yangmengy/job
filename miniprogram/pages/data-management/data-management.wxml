@@ -1,0 +1,83 @@
+<!-- 数据管理页 -->
+<view class="page-container">
+  <!-- 存储使用率 -->
+  <view class="section">
+    <view class="section-title">存储空间</view>
+    <view class="storage-card">
+      <view class="storage-info flex-between">
+        <text class="storage-label">已使用</text>
+        <text class="storage-value">{{storageInfo.used}}</text>
+      </view>
+      <view class="storage-bar">
+        <view class="storage-fill {{storageInfo.warning ? 'warning' : ''}}" style="width: {{storageInfo.percent}}%"></view>
+      </view>
+      <text class="storage-total">总容量 {{storageInfo.total}}</text>
+    </view>
+  </view>
+
+  <!-- 数据统计摘要 -->
+  <view class="section">
+    <view class="section-title">数据概览</view>
+    <view class="summary-grid">
+      <view class="summary-item">
+        <text class="summary-num">{{dataInfo.jobCount}}</text>
+        <text class="summary-label">岗位</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-num">{{dataInfo.interviewCount}}</text>
+        <text class="summary-label">面试</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-num">{{dataInfo.checkInCount}}</text>
+        <text class="summary-label">打卡</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-num">{{dataInfo.noteCount}}</text>
+        <text class="summary-label">笔记</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作 -->
+  <view class="section">
+    <view class="section-title">数据导出</view>
+    <view class="export-grid">
+      <view class="export-card" bindtap="onExportJSON">
+        <view class="export-icon">📦</view>
+        <text class="export-label">导出 JSON</text>
+        <text class="export-desc">备份恢复</text>
+      </view>
+      <view class="export-card" bindtap="onExportPDF">
+        <view class="export-icon">📄</view>
+        <text class="export-label">导出 PDF</text>
+        <text class="export-desc">打印分享</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导入 -->
+  <view class="section">
+    <view class="section-title">数据导入</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onImport">
+        <text class="menu-icon">📥</text>
+        <view class="menu-info">
+          <text class="menu-label">从文件导入</text>
+          <text class="menu-desc">支持JSON格式，智能合并数据</text>
+        </view>
+        <text class="menu-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 危险操作 -->
+  <view class="section">
+    <view class="section-title danger-title">⚠️ 危险操作</view>
+    <view class="danger-card">
+      <text class="danger-text">清空后所有数据将永久删除，不可恢复</text>
+      <button class="btn danger-btn" bindtap="onClearAll">清空所有数据</button>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

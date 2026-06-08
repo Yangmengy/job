@@ -1,0 +1,86 @@
+<!-- 面试记录列表页 -->
+<view class="page-container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar" wx:if="{{interviews.length > 0}}">
+    <scroll-view scroll-x class="filter-scroll">
+      <view
+        class="filter-tag {{activeFilter === item.value ? 'active' : ''}}"
+        wx:for="{{filters}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        bindtap="onFilter"
+      >
+        {{item.label}} {{item.count ? '(' + item.count + ')' : ''}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 即将面试（近3天） -->
+  <view class="section" wx:if="{{upcomingInterviews.length > 0}}">
+    <view class="section-header flex-between">
+      <text class="section-title">⏰ 即将面试</text>
+    </view>
+    <view
+      class="interview-card upcoming"
+      wx:for="{{upcomingInterviews}}"
+      wx:key="id"
+      bindtap="onDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="ic-left">
+        <text class="ic-date">{{item.dateDisplay}}</text>
+        <text class="ic-round">{{item.round}}</text>
+      </view>
+      <view class="ic-body">
+        <text class="ic-company">{{item.companyName}}</text>
+        <text class="ic-position">{{item.position}}</text>
+        <view class="ic-meta">
+          <text class="ic-format">{{item.format}}</text>
+          <text wx:if="{{item.interviewer}}">· {{item.interviewer}}</text>
+        </view>
+      </view>
+      <text class="ic-arrow">→</text>
+    </view>
+  </view>
+
+  <!-- 面试列表 -->
+  <view class="section" wx:if="{{filteredInterviews.length > 0}}">
+    <view
+      class="interview-card"
+      wx:for="{{filteredInterviews}}"
+      wx:key="id"
+      bindtap="onDetail"
+      data-id="{{item.id}}"
+      bindlongpress="onLongPress"
+    >
+      <view class="ic-left">
+        <text class="ic-date">{{item.dateDisplay}}</text>
+        <text class="ic-round">{{item.round}}</text>
+      </view>
+      <view class="ic-body">
+        <text class="ic-company">{{item.companyName}}</text>
+        <text class="ic-position">{{item.position}}</text>
+        <view class="ic-meta">
+          <text class="ic-format">{{item.format}}</text>
+          <text wx:if="{{item.interviewer}}">· {{item.interviewer}}</text>
+        </view>
+      </view>
+      <view class="ic-result {{item.resultClass}}">{{item.result}}</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">🎤</text>
+    <text class="empty-text">{{interviews.length === 0 ? '还没有面试记录' : '该分类下暂无记录'}}</text>
+    <view wx:if="{{interviews.length === 0}}" class="empty-action">
+      <button class="btn btn-primary empty-btn" bindtap="onAdd">记录第一场面试</button>
+    </view>
+  </view>
+
+  <!-- 底部安全距离 -->
+  <view class="safe-bottom"></view>
+
+  <!-- FAB -->
+  <view class="fab" bindtap="onAdd">+</view>
+</view>

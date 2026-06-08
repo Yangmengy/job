@@ -1,0 +1,212 @@
+/* pages/data-management/data-management.wxss */
+
+.section {
+  margin: var(--spacing-md);
+}
+
+.section-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.danger-title {
+  color: var(--error-color);
+}
+
+/* 存储卡片 */
+.storage-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.storage-info {
+  margin-bottom: 16rpx;
+}
+
+.storage-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.storage-value {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.storage-bar {
+  height: 16rpx;
+  background: var(--bg-gray);
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-bottom: 8rpx;
+}
+
+.storage-fill {
+  height: 100%;
+  background: var(--primary-color);
+  border-radius: 8rpx;
+  transition: width 0.5s ease;
+}
+
+.storage-fill.warning {
+  background: var(--error-color);
+}
+
+.storage-total {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+/* 数据概览 */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.summary-item {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx 0;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-num {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.summary-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+}
+
+/* 导出网格 */
+.export-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.export-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 32rpx 24rpx;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 2rpx solid var(--border-color-light);
+  transition: all 0.2s ease;
+}
+
+.export-card:active {
+  transform: scale(0.98);
+  background: var(--bg-gray-light);
+}
+
+.export-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.export-label {
+  display: block;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4rpx;
+}
+
+.export-desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+/* 菜单列表 */
+.menu-list {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid var(--border-color-light);
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:active {
+  background: var(--bg-gray-light);
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.menu-info {
+  flex: 1;
+}
+
+.menu-label {
+  display: block;
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+.menu-desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+}
+
+.menu-arrow {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+}
+
+/* 危险操作 */
+.danger-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+  border: 2rpx solid var(--error-color);
+}
+
+.danger-text {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--error-color);
+  margin-bottom: 16rpx;
+  line-height: 1.6;
+}
+
+.danger-btn {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: var(--error-color);
+  color: white;
+  border-radius: 12rpx;
+  font-size: var(--font-size-md);
+  font-weight: 500;
+}
+
+.safe-bottom {
+  height: calc(40rpx + env(safe-area-inset-bottom));
+}

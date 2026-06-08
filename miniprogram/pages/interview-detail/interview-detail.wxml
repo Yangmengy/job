@@ -1,0 +1,83 @@
+<!-- 面试详情页 -->
+<view class="page-container" wx:if="{{interview}}">
+  <!-- 头部 -->
+  <view class="detail-hero">
+    <view class="hero-top flex-between">
+      <view>
+        <text class="hero-company">{{interview.companyName}}</text>
+        <text class="hero-position">{{interview.position}}</text>
+      </view>
+      <view class="result-badge {{resultClass}}">{{interview.result}}</view>
+    </view>
+    <view class="hero-meta">
+      <text class="meta-round">{{interview.round}}</text>
+      <text class="meta-date">📅 {{interview.interviewDate}}</text>
+    </view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="section">
+    <view class="section-title">面试信息</view>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-label">面试形式</text>
+        <text class="info-value">{{interview.format}}</text>
+      </view>
+      <view class="info-row" wx:if="{{interview.interviewer}}">
+        <text class="info-label">面试官</text>
+        <text class="info-value">{{interview.interviewer}}</text>
+      </view>
+      <view class="info-row" wx:if="{{jobDetail}}">
+        <text class="info-label">关联岗位</text>
+        <text class="info-value link" bindtap="onGoJob">{{jobDetail.companyName}} - {{jobDetail.position}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 面试题目 -->
+  <view class="section" wx:if="{{interview.questions && interview.questions.length > 0}}">
+    <view class="section-title">面试问题</view>
+    <view class="questions-list">
+      <view class="question-item" wx:for="{{interview.questions}}" wx:key="*this">
+        <text class="q-num">{{index + 1}}.</text>
+        <text class="q-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自评 -->
+  <view class="section" wx:if="{{interview.selfEvaluation}}">
+    <view class="section-title">自我评价</view>
+    <view class="desc-card">
+      <text class="desc-text">{{interview.selfEvaluation}}</text>
+    </view>
+  </view>
+
+  <!-- 待改进 -->
+  <view class="section" wx:if="{{interview.improvement}}">
+    <view class="section-title">待改进点</view>
+    <view class="desc-card improvement">
+      <text class="desc-text">{{interview.improvement}}</text>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="section" wx:if="{{interview.notes}}">
+    <view class="section-title">备注</view>
+    <view class="desc-card">
+      <text class="desc-text">{{interview.notes}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="safe-bottom"></view>
+  <view class="bottom-bar">
+    <button class="bar-btn edit" bindtap="onEdit">✏️ 编辑</button>
+    <button class="bar-btn delete" bindtap="onDelete">🗑️ 删除</button>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="empty-state" wx:else>
+  <text>加载中...</text>
+</view>

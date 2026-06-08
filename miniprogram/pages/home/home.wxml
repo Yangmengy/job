@@ -1,0 +1,134 @@
+<!-- 首页 - 打卡与数据概览 -->
+<view class="page-container">
+  <!-- 打卡区域 -->
+  <view class="checkin-section">
+    <view class="checkin-card {{todayChecked ? 'checked' : ''}}">
+      <view class="checkin-header">
+        <text class="checkin-date">{{todayDate}}</text>
+        <text class="checkin-weekday">{{todayWeekday}}</text>
+      </view>
+
+      <view class="checkin-streak">
+        <text class="streak-icon">🔥</text>
+        <text class="streak-text">连续打卡 <text class="streak-num">{{streakDays}}</text> 天</text>
+      </view>
+
+      <button
+        class="checkin-btn {{todayChecked ? 'checked' : ''}}"
+        bindtap="onCheckIn"
+        disabled="{{todayChecked}}"
+      >
+        {{todayChecked ? '✅ 今日已打卡' : '📝 今日打卡'}}
+      </button>
+
+      <view wx:if="{{todayChecked && todaySummary}}" class="checkin-summary">
+        <text class="summary-label">今日小结</text>
+        <text class="summary-text">{{todaySummary}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日数据卡片 -->
+  <view class="today-stats" wx:if="{{todayChecked}}">
+    <view class="stat-item">
+      <text class="stat-num">{{todayApplyCount || 0}}</text>
+      <text class="stat-label">今日投递</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{todayInterviewCount || 0}}</text>
+      <text class="stat-label">今日面试</text>
+    </view>
+  </view>
+
+  <!-- 打卡日历卡片 -->
+  <view class="section" wx:if="{{calendarData.length > 0}}">
+    <view class="section-header flex-between">
+      <text class="section-title">打卡日历</text>
+      <text class="section-desc">本月已打卡 {{checkedDaysInMonth}} 天</text>
+    </view>
+    <view class="calendar-mini">
+      <view class="calendar-weekdays">
+        <text class="weekday">日</text>
+        <text class="weekday">一</text>
+        <text class="weekday">二</text>
+        <text class="weekday">三</text>
+        <text class="weekday">四</text>
+        <text class="weekday">五</text>
+        <text class="weekday">六</text>
+      </view>
+      <view class="calendar-days">
+        <view
+          wx:for="{{calendarData}}"
+          wx:key="index"
+          class="calendar-day {{item.isToday ? 'today' : ''}} {{item.isChecked ? 'checked' : ''}} {{!item.isCurrentMonth ? 'other-month' : ''}}"
+        >
+          <text class="day-num">{{item.day}}</text>
+          <view wx:if="{{item.isChecked}}" class="day-dot"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据概览 -->
+  <view class="section">
+    <view class="section-header flex-between">
+      <text class="section-title">求职概览</text>
+      <text class="section-link" bindtap="onGoStatistics">查看详情 →</text>
+    </view>
+    <view class="overview-grid">
+      <view class="overview-card" wx:for="{{overviewCards}}" wx:key="key">
+        <text class="overview-icon">{{item.icon}}</text>
+        <text class="overview-num">{{item.value}}</text>
+        <text class="overview-label">{{item.label}}</text>
+        <text wx:if="{{item.sub}}" class="overview-sub {{item.subColor}}">{{item.sub}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">快捷操作</text>
+    </view>
+    <view class="quick-actions">
+      <view class="quick-action" bindtap="onAddJob">
+        <text class="action-icon">💼</text>
+        <text class="action-text">添加岗位</text>
+      </view>
+      <view class="quick-action" bindtap="onAddInterview">
+        <text class="action-icon">🎤</text>
+        <text class="action-text">记录面试</text>
+      </view>
+      <view class="quick-action" bindtap="onGoNotes">
+        <text class="action-icon">📝</text>
+        <text class="action-text">写笔记</text>
+      </view>
+      <view class="quick-action" bindtap="onGoStatistics">
+        <text class="action-icon">📊</text>
+        <text class="action-text">数据统计</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 即将面试提醒 -->
+  <view class="section" wx:if="{{upcomingInterviews.length > 0}}">
+    <view class="section-header flex-between">
+      <text class="section-title">即将面试</text>
+      <text class="section-link" bindtap="onGoInterviews">全部 →</text>
+    </view>
+    <view class="upcoming-card" wx:for="{{upcomingInterviews}}" wx:key="id">
+      <view class="upcoming-left">
+        <text class="upcoming-date">{{item.interviewDate}}</text>
+        <text class="upcoming-round">{{item.round}}</text>
+      </view>
+      <view class="upcoming-right">
+        <text class="upcoming-company">{{item.companyName}}</text>
+        <text class="upcoming-format">{{item.format}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全距离 -->
+  <view class="safe-bottom"></view>
+</view>

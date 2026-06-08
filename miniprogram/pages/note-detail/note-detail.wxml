@@ -1,0 +1,23 @@
+<!-- 笔记详情页 -->
+<view class="page-container" wx:if="{{note}}">
+  <view class="detail-section">
+    <view class="detail-header">
+      <text class="detail-category {{note.categoryClass}}">{{note.category}}</text>
+      <text class="detail-time">{{note.timeDisplay}}</text>
+    </view>
+    <text class="detail-title">{{note.title}}</text>
+    <view class="detail-content">
+      <text class="content-text">{{note.content}}</text>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+  <view class="bottom-bar">
+    <button class="bar-btn edit" bindtap="onEdit">✏️ 编辑</button>
+    <button class="bar-btn delete" bindtap="onDelete">🗑️ 删除</button>
+  </view>
+</view>
+
+<view class="empty-state" wx:else>
+  <text>加载中...</text>
+</view>

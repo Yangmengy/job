@@ -1,0 +1,206 @@
+/* pages/statistics/statistics.wxss */
+
+/* 核心指标 */
+.stats-hero {
+  padding: var(--spacing-md);
+}
+
+.hero-row {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.hero-row:last-child {
+  margin-bottom: 0;
+}
+
+.hero-card {
+  flex: 1;
+  padding: 28rpx 24rpx;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-card.primary {
+  background: linear-gradient(135deg, #e6f7ff, white);
+  border: 1rpx solid #bae7ff;
+}
+
+.hero-card.success {
+  background: linear-gradient(135deg, #f6ffed, white);
+  border: 1rpx solid #b7eb8f;
+}
+
+.hero-card.warning {
+  background: linear-gradient(135deg, #fffbe6, white);
+  border: 1rpx solid #ffe58f;
+}
+
+.hero-card.accent {
+  background: linear-gradient(135deg, #fff0f6, white);
+  border: 1rpx solid #ffadd2;
+}
+
+.hc-num {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.hc-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+}
+
+/* 区域 */
+.section {
+  margin: var(--spacing-md);
+}
+
+.section-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 状态分布柱状图 */
+.status-bars {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.status-bar {
+  margin-bottom: 20rpx;
+}
+
+.status-bar:last-child {
+  margin-bottom: 0;
+}
+
+.bar-label-row {
+  margin-bottom: 8rpx;
+}
+
+.bar-name {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.bar-count {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bar-track {
+  height: 16rpx;
+  background: var(--bg-gray);
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 8rpx;
+  min-width: 8rpx;
+  transition: width 0.6s ease;
+}
+
+.bar-pending { background: #d9d9d9; }
+.bar-applied { background: #1890ff; }
+.bar-screening { background: #fa8c16; }
+.bar-interview-scheduled { background: #eb2f96; }
+.bar-interviewing { background: #52c41a; }
+.bar-passed { background: #389e0d; }
+.bar-rejected { background: #cf1322; }
+.bar-abandoned { background: #bfbfbf; }
+.type-bar { background: var(--primary-color); }
+
+/* 投递渠道 */
+.channel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.channel-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.channel-num {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.channel-name {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin: 4rpx 0;
+}
+
+.channel-pct {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+/* 打卡趋势 */
+.trend-chart {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 32rpx 16rpx 24rpx;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 280rpx;
+}
+
+.trend-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.trend-bar-fill {
+  width: 24rpx;
+  background: var(--primary-color);
+  border-radius: 4rpx 4rpx 0 0;
+  min-height: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: height 0.5s ease;
+}
+
+.trend-count {
+  font-size: 18rpx;
+  color: white;
+  font-weight: 600;
+}
+
+.trend-date {
+  font-size: 18rpx;
+  color: var(--text-tertiary);
+  margin-top: 8rpx;
+  white-space: nowrap;
+}
+
+.safe-bottom {
+  height: calc(40rpx + env(safe-area-inset-bottom));
+}

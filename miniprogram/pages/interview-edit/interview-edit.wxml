@@ -1,0 +1,168 @@
+<!-- 面试编辑页 -->
+<view class="page-container">
+  <form bindsubmit="onSubmit">
+    <!-- 关联岗位 -->
+    <view class="form-section">
+      <view class="form-section-title">关联岗位</view>
+      <view class="form-item">
+        <picker mode="selector" range="{{jobOptions}}" range-key="label" bindchange="onJobChange">
+          <view class="form-picker">
+            <text class="{{form.jobId ? '' : 'placeholder'}}">
+              {{selectedJobLabel || '请选择关联岗位（可选）'}}
+            </text>
+            <text class="picker-arrow">🔗</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 面试信息 -->
+    <view class="form-section">
+      <view class="form-section-title">面试信息</view>
+
+      <view class="form-item">
+        <text class="form-label form-label-required">面试日期</text>
+        <picker mode="date" value="{{form.interviewDate}}" bindchange="onDateChange">
+          <view class="form-picker">
+            <text class="{{form.interviewDate ? '' : 'placeholder'}}">
+              {{form.interviewDate || '请选择面试日期'}}
+            </text>
+            <text class="picker-arrow">📅</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label form-label-required">面试轮次</text>
+        <view class="option-group">
+          <view
+            class="option-item {{form.round === item ? 'active' : ''}}"
+            wx:for="{{rounds}}"
+            wx:key="*this"
+            data-field="round"
+            data-value="{{item}}"
+            bindtap="onOptionSelect"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label form-label-required">面试形式</text>
+        <view class="option-group">
+          <view
+            class="option-item {{form.format === item ? 'active' : ''}}"
+            wx:for="{{formats}}"
+            wx:key="*this"
+            data-field="format"
+            data-value="{{item}}"
+            bindtap="onOptionSelect"
+          >{{item === '线上' ? '💻 线上' : '🏢 线下'}}</view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">面试官</text>
+        <input
+          class="form-input"
+          placeholder="面试官姓名/职位"
+          value="{{form.interviewer}}"
+          data-field="interviewer"
+          bindinput="onInput"
+          maxlength="30"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label form-label-required">面试结果</text>
+        <view class="option-group">
+          <view
+            class="option-item {{form.result === item ? 'active' : ''}}"
+            wx:for="{{results}}"
+            wx:key="*this"
+            data-field="result"
+            data-value="{{item}}"
+            bindtap="onOptionSelect"
+          >
+            {{item === '待定' ? '🟡 待定' : item === '通过' ? '🟢 通过' : '🔴 未通过'}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 面试问题 -->
+    <view class="form-section">
+      <view class="form-section-title">面试问题</view>
+      <view class="form-item" wx:for="{{form.questions}}" wx:key="*this">
+        <view class="question-input-row">
+          <text class="q-num">{{index + 1}}.</text>
+          <input
+            class="form-input flex-1"
+            placeholder="面试问题"
+            value="{{item}}"
+            data-index="{{index}}"
+            bindinput="onQuestionInput"
+          />
+          <text class="q-delete" data-index="{{index}}" bindtap="onRemoveQuestion">✕</text>
+        </view>
+      </view>
+      <view class="add-question-btn" bindtap="onAddQuestion">
+        <text>+ 添加问题</text>
+      </view>
+    </view>
+
+    <!-- 自我评价 -->
+    <view class="form-section">
+      <view class="form-section-title">面试复盘</view>
+      <view class="form-item">
+        <text class="form-label">自我评价</text>
+        <textarea
+          class="form-textarea"
+          placeholder="本次面试的表现自评..."
+          value="{{form.selfEvaluation}}"
+          data-field="selfEvaluation"
+          bindinput="onInput"
+          maxlength="1000"
+          auto-height
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">待改进点</text>
+        <textarea
+          class="form-textarea"
+          placeholder="需要改进的地方..."
+          value="{{form.improvement}}"
+          data-field="improvement"
+          bindinput="onInput"
+          maxlength="500"
+          auto-height
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <textarea
+          class="form-textarea"
+          placeholder="其他内容..."
+          value="{{form.notes}}"
+          data-field="notes"
+          bindinput="onInput"
+          maxlength="500"
+          auto-height
+        />
+      </view>
+    </view>
+
+    <!-- 提交 -->
+    <view class="form-actions">
+      <button class="btn btn-primary form-submit-btn" formType="submit">
+        {{isEdit ? '保存修改' : '添加面试记录'}}
+      </button>
+      <button wx:if="{{isEdit}}" class="btn btn-secondary form-cancel-btn" bindtap="onCancel">
+        取消
+      </button>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </form>
+</view>

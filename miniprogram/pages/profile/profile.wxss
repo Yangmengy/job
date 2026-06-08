@@ -1,0 +1,150 @@
+/* pages/profile/profile.wxss */
+
+/* 用户卡片 */
+.profile-hero {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--primary-color), #40a9ff);
+  padding: 48rpx var(--spacing-md);
+  color: white;
+}
+
+.user-avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.4);
+}
+
+.avatar-text {
+  font-size: 44rpx;
+  font-weight: 700;
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  display: block;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  margin-bottom: 6rpx;
+}
+
+.user-sub {
+  font-size: var(--font-size-xs);
+  opacity: 0.85;
+}
+
+.edit-arrow {
+  font-size: 36rpx;
+  opacity: 0.7;
+  padding: 12rpx;
+}
+
+/* 数据概览 mini */
+.overview-mini {
+  display: flex;
+  margin: -16rpx var(--spacing-md) var(--spacing-md);
+  position: relative;
+  z-index: 2;
+}
+
+.mini-card {
+  flex: 1;
+  background: white;
+  margin: 0 6rpx;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx 0;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.mini-card:first-child { margin-left: 0; }
+.mini-card:last-child { margin-right: 0; }
+
+.mini-num {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.mini-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+}
+
+/* 菜单区域 */
+.menu-section {
+  margin: var(--spacing-md);
+}
+
+.section-title {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  margin-bottom: var(--spacing-sm);
+  padding-left: 8rpx;
+}
+
+.menu-list {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid var(--border-color-light);
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:active {
+  background: var(--bg-gray-light);
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.menu-label {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.menu-desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin-right: 12rpx;
+}
+
+.menu-arrow {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+}
+
+.menu-value {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.safe-bottom {
+  height: calc(40rpx + env(safe-area-inset-bottom));
+}

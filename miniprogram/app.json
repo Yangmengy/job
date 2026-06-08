@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/jobs/jobs",
+    "pages/interviews/interviews",
+    "pages/profile/profile",
+    "pages/job-detail/job-detail",
+    "pages/job-edit/job-edit",
+    "pages/interview-detail/interview-detail",
+    "pages/interview-edit/interview-edit",
+    "pages/statistics/statistics",
+    "pages/notes/notes",
+    "pages/note-detail/note-detail",
+    "pages/note-edit/note-edit",
+    "pages/data-management/data-management",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1890ff",
+    "navigationBarTitleText": "求职打卡",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1890ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/jobs/jobs",
+        "text": "岗位",
+        "iconPath": "assets/icons/job.png",
+        "selectedIconPath": "assets/icons/job-active.png"
+      },
+      {
+        "pagePath": "pages/interviews/interviews",
+        "text": "面试",
+        "iconPath": "assets/icons/interview.png",
+        "selectedIconPath": "assets/icons/interview-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icons/profile.png",
+        "selectedIconPath": "assets/icons/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

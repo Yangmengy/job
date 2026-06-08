@@ -1,0 +1,361 @@
+/* pages/home/home.wxss */
+
+/* 打卡区域 */
+.checkin-section {
+  padding: var(--spacing-md);
+}
+
+.checkin-card {
+  background: linear-gradient(135deg, var(--primary-color), #40a9ff);
+  border-radius: 16rpx;
+  padding: 40rpx 32rpx;
+  color: white;
+  text-align: center;
+  box-shadow: 0 8rpx 24rpx rgba(24, 144, 255, 0.3);
+}
+
+.checkin-card.checked {
+  background: linear-gradient(135deg, #52c41a, #73d13d);
+  box-shadow: 0 8rpx 24rpx rgba(82, 196, 26, 0.3);
+}
+
+.checkin-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.checkin-date {
+  font-size: 48rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.checkin-weekday {
+  font-size: var(--font-size-sm);
+  opacity: 0.85;
+  margin-top: 4rpx;
+}
+
+.checkin-streak {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+}
+
+.streak-icon {
+  font-size: 40rpx;
+  margin-right: 8rpx;
+}
+
+.streak-text {
+  font-size: var(--font-size-md);
+  opacity: 0.95;
+}
+
+.streak-num {
+  font-size: 44rpx;
+  font-weight: 700;
+}
+
+.checkin-btn {
+  width: 400rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  border-radius: 44rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  border: 2rpx solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10rpx);
+  transition: all 0.3s;
+}
+
+.checkin-btn.checked {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.checkin-btn:active {
+  transform: scale(0.97);
+}
+
+.checkin-summary {
+  margin-top: 24rpx;
+  padding: 20rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12rpx;
+  text-align: left;
+}
+
+.summary-label {
+  display: block;
+  font-size: var(--font-size-xs);
+  opacity: 0.7;
+  margin-bottom: 8rpx;
+}
+
+.summary-text {
+  font-size: var(--font-size-sm);
+  opacity: 0.95;
+  line-height: 1.6;
+}
+
+/* 今日数据 */
+.today-stats {
+  display: flex;
+  margin: var(--spacing-md);
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  background: var(--border-color-light);
+}
+
+/* 通用区域 */
+.section {
+  margin: var(--spacing-md);
+}
+
+.section-header {
+  margin-bottom: var(--spacing-sm);
+}
+
+.section-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.section-link {
+  font-size: var(--font-size-sm);
+  color: var(--primary-color);
+}
+
+/* 迷你日历 */
+.calendar-mini {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.calendar-weekdays {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.weekday {
+  flex: 1;
+  text-align: center;
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  padding: 8rpx 0;
+}
+
+.calendar-days {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.calendar-day {
+  width: calc(100% / 7);
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.calendar-day.other-month {
+  opacity: 0;
+}
+
+.day-num {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  z-index: 1;
+}
+
+.calendar-day.today .day-num {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.calendar-day.checked {
+  background: #e6f7ff;
+  border-radius: 50%;
+}
+
+.day-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--primary-color);
+  position: absolute;
+  bottom: 6rpx;
+}
+
+/* 数据概览 */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.overview-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 28rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.overview-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.overview-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.overview-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+}
+
+.overview-sub {
+  font-size: var(--font-size-xs);
+  margin-top: 4rpx;
+}
+
+/* 快捷操作 */
+.quick-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.quick-action {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0;
+  background: white;
+  border-radius: var(--border-radius-lg);
+  margin-right: var(--spacing-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-action:last-child {
+  margin-right: 0;
+}
+
+.quick-action:active {
+  background: var(--bg-gray-light);
+}
+
+.action-icon {
+  font-size: 44rpx;
+  margin-bottom: 8rpx;
+}
+
+.action-text {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+/* 即将面试 */
+.upcoming-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx;
+  margin-bottom: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  border-left: 6rpx solid var(--warning-color);
+}
+
+.upcoming-left {
+  text-align: center;
+  margin-right: 24rpx;
+  min-width: 120rpx;
+}
+
+.upcoming-date {
+  display: block;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.upcoming-round {
+  font-size: var(--font-size-xs);
+  color: var(--warning-color);
+  background: #fffbe6;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  margin-top: 4rpx;
+  display: inline-block;
+}
+
+.upcoming-right {
+  flex: 1;
+}
+
+.upcoming-company {
+  display: block;
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.upcoming-format {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+}
+
+/* 底部安全距离 - 适配 Home Indicator */
+.safe-bottom {
+  height: calc(40rpx + env(safe-area-inset-bottom));
+}

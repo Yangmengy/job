@@ -1,0 +1,179 @@
+<!-- 岗位编辑页 -->
+<view class="page-container">
+  <form bindsubmit="onSubmit">
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <view class="form-section-title">基本信息</view>
+
+      <view class="form-item">
+        <text class="form-label form-label-required">公司名称</text>
+        <input
+          class="form-input"
+          placeholder="请输入公司名称"
+          value="{{form.companyName}}"
+          data-field="companyName"
+          bindinput="onInput"
+          maxlength="50"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label form-label-required">岗位名称</text>
+        <input
+          class="form-input"
+          placeholder="请输入岗位名称"
+          value="{{form.position}}"
+          data-field="position"
+          bindinput="onInput"
+          maxlength="50"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">工作地点</text>
+        <input
+          class="form-input"
+          placeholder="如：杭州"
+          value="{{form.location}}"
+          data-field="location"
+          bindinput="onInput"
+          maxlength="30"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">薪资范围</text>
+        <input
+          class="form-input"
+          placeholder="如：15-25K"
+          value="{{form.salary}}"
+          data-field="salary"
+          bindinput="onInput"
+          maxlength="30"
+        />
+      </view>
+    </view>
+
+    <!-- 类型和优先级 -->
+    <view class="form-section">
+      <view class="form-section-title">分类信息</view>
+
+      <view class="form-item">
+        <text class="form-label form-label-required">岗位类型</text>
+        <view class="option-group">
+          <view
+            class="option-item {{form.type === item ? 'active' : ''}}"
+            wx:for="{{jobTypes}}"
+            wx:key="*this"
+            data-field="type"
+            data-value="{{item}}"
+            bindtap="onOptionSelect"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label form-label-required">优先级</text>
+        <view class="option-group">
+          <view
+            class="option-item {{form.priority === item ? 'active' : ''}}"
+            wx:for="{{priorities}}"
+            wx:key="*this"
+            data-field="priority"
+            data-value="{{item}}"
+            bindtap="onOptionSelect"
+          >
+            {{item === '高' ? '🔴 高' : item === '中' ? '🟡 中' : '⚪ 低'}}
+          </view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">当前状态</text>
+        <view class="option-group wrap">
+          <view
+            class="option-item {{form.status === item.value ? 'active' : ''}}"
+            wx:for="{{statusOptions}}"
+            wx:key="value"
+            data-field="status"
+            data-value="{{item.value}}"
+            bindtap="onOptionSelect"
+          >{{item.label}}</view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">投递渠道</text>
+        <view class="option-group">
+          <view
+            class="option-item {{form.channel === item ? 'active' : ''}}"
+            wx:for="{{channels}}"
+            wx:key="*this"
+            data-field="channel"
+            data-value="{{item}}"
+            bindtap="onOptionSelect"
+          >{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 时间 -->
+    <view class="form-section">
+      <view class="form-section-title">投递时间</view>
+      <view class="form-item">
+        <picker mode="date" value="{{form.applyDate}}" bindchange="onDateChange">
+          <view class="form-picker">
+            <text class="{{form.applyDate ? '' : 'placeholder'}}">
+              {{form.applyDate || '请选择投递日期'}}
+            </text>
+            <text class="picker-arrow">📅</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 详细信息 -->
+    <view class="form-section">
+      <view class="form-section-title">详细信息</view>
+
+      <view class="form-item">
+        <text class="form-label">岗位描述</text>
+        <textarea
+          class="form-textarea"
+          placeholder="记录岗位描述、要求等..."
+          value="{{form.description}}"
+          data-field="description"
+          bindinput="onInput"
+          maxlength="1000"
+          auto-height
+        />
+        <text class="textarea-counter">{{form.description.length || 0}}/1000</text>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <textarea
+          class="form-textarea"
+          placeholder="其他需要记录的信息..."
+          value="{{form.notes}}"
+          data-field="notes"
+          bindinput="onInput"
+          maxlength="500"
+          auto-height
+        />
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="form-actions">
+      <button class="btn btn-primary form-submit-btn" formType="submit">
+        {{isEdit ? '保存修改' : '添加岗位'}}
+      </button>
+      <button wx:if="{{isEdit}}" class="btn btn-secondary form-cancel-btn" bindtap="onCancel">
+        取消
+      </button>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </form>
+</view>

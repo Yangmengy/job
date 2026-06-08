@@ -1,0 +1,119 @@
+<!-- 设置页 -->
+<view class="page-container">
+  <!-- 用户信息 -->
+  <view class="section">
+    <view class="section-title">个人信息</view>
+    <view class="menu-list">
+      <view class="menu-item">
+        <text class="menu-label">姓名</text>
+        <input
+          class="setting-input"
+          placeholder="未填写"
+          value="{{userInfo.name}}"
+          data-field="name"
+          bindinput="onUserInfoInput"
+        />
+      </view>
+      <view class="menu-item">
+        <text class="menu-label">学校</text>
+        <input
+          class="setting-input"
+          placeholder="未填写"
+          value="{{userInfo.school}}"
+          data-field="school"
+          bindinput="onUserInfoInput"
+        />
+      </view>
+      <view class="menu-item">
+        <text class="menu-label">专业</text>
+        <input
+          class="setting-input"
+          placeholder="未填写"
+          value="{{userInfo.major}}"
+          data-field="major"
+          bindinput="onUserInfoInput"
+        />
+      </view>
+      <view class="menu-item">
+        <text class="menu-label">技能</text>
+        <input
+          class="setting-input"
+          placeholder="如：Python, React"
+          value="{{userInfo.skills}}"
+          data-field="skills"
+          bindinput="onUserInfoInput"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 提醒设置 -->
+  <view class="section">
+    <view class="section-title">提醒设置</view>
+    <view class="menu-list">
+      <view class="menu-item flex-between">
+        <view>
+          <text class="menu-label">打卡提醒</text>
+          <text class="menu-desc-block">每日定时提醒打卡</text>
+        </view>
+        <switch
+          checked="{{settings.checkInReminder.enabled}}"
+          data-type="checkInReminder"
+          bindchange="onToggleReminder"
+          color="#1890ff"
+        />
+      </view>
+      <view class="menu-item" wx:if="{{settings.checkInReminder.enabled}}">
+        <text class="menu-label">提醒时间</text>
+        <picker mode="time" value="{{settings.checkInReminder.time}}" bindchange="onTimeChange">
+          <text class="menu-value">{{settings.checkInReminder.time}}</text>
+        </picker>
+      </view>
+      <view class="menu-item flex-between">
+        <view>
+          <text class="menu-label">面试提醒</text>
+          <text class="menu-desc-block">面试前24小时提醒</text>
+        </view>
+        <switch
+          checked="{{settings.interviewReminder.enabled}}"
+          data-type="interviewReminder"
+          bindchange="onToggleReminder"
+          color="#1890ff"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 主题 -->
+  <view class="section">
+    <view class="section-title">外观</view>
+    <view class="menu-list">
+      <view class="menu-item flex-between" bindtap="onThemeChange">
+        <text class="menu-label">主题风格</text>
+        <text class="menu-value">{{settings.theme || '简洁'}} →</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="section">
+    <view class="section-title">关于</view>
+    <view class="menu-list">
+      <view class="menu-item flex-between">
+        <text class="menu-label">版本</text>
+        <text class="menu-value">v1.0.0</text>
+      </view>
+      <view class="menu-item flex-between">
+        <text class="menu-label">数据版本</text>
+        <text class="menu-value">{{settings.version || '1.0.0'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="form-actions">
+    <button class="btn btn-primary form-submit-btn" bindtap="onSave">保存设置</button>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

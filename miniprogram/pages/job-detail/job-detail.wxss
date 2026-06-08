@@ -1,0 +1,280 @@
+/* pages/job-detail/job-detail.wxss */
+
+/* 头部 */
+.job-hero {
+  background: white;
+  padding: 40rpx var(--spacing-md) 32rpx;
+  margin-bottom: var(--spacing-sm);
+}
+
+.hero-top {
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+}
+
+.hero-main {
+  flex: 1;
+  min-width: 0;
+  margin-right: var(--spacing-sm);
+}
+
+.hero-company {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+}
+
+.hero-position {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.hero-type {
+  font-size: var(--font-size-xs);
+  color: var(--primary-color);
+  background: #e6f7ff;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.hero-priority {
+  font-size: var(--font-size-xs);
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.hero-priority.high {
+  background: #fff1f0;
+  color: var(--error-color);
+}
+
+.hero-priority.mid {
+  background: #fffbe6;
+  color: var(--warning-color);
+}
+
+.hero-priority.low {
+  background: var(--bg-gray);
+  color: var(--text-tertiary);
+}
+
+/* 区域 */
+.section {
+  margin: var(--spacing-md);
+}
+
+.section-title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.section-header {
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 信息卡片 */
+.info-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid var(--border-color-light);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  width: 140rpx;
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.info-value {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+}
+
+/* 描述卡片 */
+.desc-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.desc-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* 关联面试 */
+.interview-item {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 20rpx 24rpx;
+  margin-bottom: var(--spacing-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.iv-left {
+  text-align: center;
+  margin-right: 20rpx;
+  min-width: 100rpx;
+}
+
+.iv-date {
+  display: block;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.iv-round {
+  font-size: var(--font-size-xs);
+  color: var(--primary-color);
+}
+
+.iv-center {
+  flex: 1;
+  min-width: 0;
+}
+
+.iv-format {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.iv-interviewer {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin-top: 4rpx;
+  display: block;
+}
+
+.iv-result {
+  font-size: var(--font-size-xs);
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.result-pending {
+  background: #fffbe6;
+  color: var(--warning-color);
+}
+
+.result-pass {
+  background: #f6ffed;
+  color: var(--success-color);
+}
+
+.result-fail {
+  background: #fff1f0;
+  color: var(--error-color);
+}
+
+/* 空状态内联 */
+.empty-inline {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 32rpx 24rpx;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.empty-inline-text {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  margin-bottom: 16rpx;
+}
+
+.btn-sm {
+  padding: 12rpx 32rpx;
+  font-size: var(--font-size-sm);
+  border-radius: 32rpx;
+  display: inline-flex;
+}
+
+/* 底部操作栏 */
+.safe-bottom {
+  height: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  padding-bottom: calc(var(--spacing-sm) + env(safe-area-inset-bottom));
+  background: white;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.bar-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bar-btn.edit {
+  background: var(--primary-color);
+  color: white;
+}
+
+.bar-btn.delete {
+  background: white;
+  color: var(--error-color);
+  border: 1rpx solid var(--error-color);
+}
+
+/* 状态标签 */
+.status-tag {
+  font-size: var(--font-size-xs);
+  padding: 6rpx 20rpx;
+  border-radius: 8rpx;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.status-pending { background: #f5f5f5; color: #8c8c8c; }
+.status-applied { background: #e6f7ff; color: #1890ff; }
+.status-screening { background: #fff7e6; color: #fa8c16; }
+.status-interview-scheduled { background: #fff0f6; color: #eb2f96; }
+.status-interviewing { background: #f6ffed; color: #52c41a; }
+.status-passed { background: #f6ffed; color: #389e0d; }
+.status-rejected { background: #fff1f0; color: #cf1322; }
+.status-abandoned { background: #f5f5f5; color: #bfbfbf; text-decoration: line-through; }

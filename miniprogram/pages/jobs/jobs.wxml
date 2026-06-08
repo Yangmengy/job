@@ -1,0 +1,91 @@
+<!-- 岗位管理页 - 支持筛选和排序 -->
+<view class="page-container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <scroll-view scroll-x class="filter-scroll" enable-flex>
+      <view
+        class="filter-tag {{activeStatus === item.value ? 'active' : ''}}"
+        wx:for="{{statusFilters}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        bindtap="onFilterStatus"
+      >
+        {{item.label}}
+      </view>
+    </scroll-view>
+    <view class="filter-sort" bindtap="onToggleSort">
+      <text class="sort-icon">{{sortOrder === 'time' ? '🕐' : '⭐'}}</text>
+    </view>
+  </view>
+
+  <!-- 搜索和统计 -->
+  <view class="search-bar" wx:if="{{jobs.length > 0}}">
+    <view class="search-input-wrapper">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索公司或岗位"
+        value="{{searchKeyword}}"
+        bindinput="onSearch"
+        confirm-type="search"
+      />
+    </view>
+    <text class="result-count">共 {{filteredJobs.length}} 个岗位</text>
+  </view>
+
+  <!-- 岗位列表 -->
+  <view class="job-list" wx:if="{{filteredJobs.length > 0}}">
+    <view
+      class="job-card"
+      wx:for="{{filteredJobs}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onJobDetail"
+      bindlongpress="onLongPress"
+    >
+      <!-- 优先级指示线 -->
+      <view class="job-priority {{item.priority === '高' ? 'high' : item.priority === '低' ? 'low' : 'mid'}}"></view>
+
+      <view class="job-body">
+        <view class="job-header flex-between">
+          <view class="job-title-row">
+            <text class="job-company">{{item.companyName}}</text>
+            <text class="job-type">{{item.type}}</text>
+          </view>
+          <text class="job-date">{{item.applyDate || item.createTime}}</text>
+        </view>
+
+        <text class="job-position">{{item.position}}</text>
+
+        <view class="job-footer flex-between">
+          <view class="job-meta">
+            <text wx:if="{{item.location}}" class="meta-item">📍 {{item.location}}</text>
+            <text wx:if="{{item.channel}}" class="meta-item">📌 {{item.channel}}</text>
+            <text wx:if="{{item.salary}}" class="meta-salary">💰 {{item.salary}}</text>
+          </view>
+
+          <view class="status-tag {{statusClassMap[item.status]}}">
+            {{item.status}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">💼</text>
+    <text class="empty-text">
+      {{searchKeyword ? '没有找到匹配的岗位' : activeStatus === '-1' ? '还没有添加岗位' : '该状态下暂无岗位'}}
+    </text>
+    <view wx:if="{{!searchKeyword && activeStatus === '-1'}}" class="empty-action">
+      <button class="btn btn-primary empty-btn" bindtap="onAddJob">添加第一个岗位</button>
+    </view>
+  </view>
+
+  <!-- 底部安全距离 -->
+  <view class="safe-bottom"></view>
+
+  <!-- FAB 添加按钮 -->
+  <view class="fab" bindtap="onAddJob">+</view>
+</view>

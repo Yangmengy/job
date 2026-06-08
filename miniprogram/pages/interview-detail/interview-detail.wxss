@@ -1,0 +1,206 @@
+/* pages/interview-detail/interview-detail.wxss */
+
+.detail-hero {
+  background: white;
+  padding: 40rpx var(--spacing-md) 32rpx;
+  margin-bottom: var(--spacing-sm);
+}
+
+.hero-top {
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+}
+
+.hero-company {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6rpx;
+}
+
+.hero-position {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.result-badge {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  padding: 8rpx 24rpx;
+  border-radius: 12rpx;
+}
+
+.result-pending {
+  background: #fffbe6;
+  color: var(--warning-color);
+}
+
+.result-pass {
+  background: #f6ffed;
+  color: var(--success-color);
+}
+
+.result-fail {
+  background: #fff1f0;
+  color: var(--error-color);
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.meta-round {
+  font-size: var(--font-size-xs);
+  color: var(--primary-color);
+  background: #e6f7ff;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.meta-date {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+/* 区域 */
+.section {
+  margin: var(--spacing-md);
+}
+
+.section-title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 信息卡片 */
+.info-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid var(--border-color-light);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  width: 140rpx;
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.info-value {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+}
+
+.info-value.link {
+  color: var(--primary-color);
+}
+
+/* 面试问题 */
+.questions-list {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.question-item {
+  display: flex;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid var(--border-color-light);
+}
+
+.question-item:last-child {
+  border-bottom: none;
+}
+
+.q-num {
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.q-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* 描述卡片 */
+.desc-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.desc-card.improvement {
+  border-left: 6rpx solid var(--warning-color);
+}
+
+.desc-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* 底部操作栏 */
+.safe-bottom {
+  height: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  padding-bottom: calc(var(--spacing-sm) + env(safe-area-inset-bottom));
+  background: white;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.bar-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bar-btn.edit {
+  background: var(--primary-color);
+  color: white;
+}
+
+.bar-btn.delete {
+  background: white;
+  color: var(--error-color);
+  border: 1rpx solid var(--error-color);
+}

@@ -1,0 +1,164 @@
+/* pages/interviews/interviews.wxss */
+
+/* 筛选栏 */
+.filter-bar {
+  background: white;
+  padding: var(--spacing-sm) var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-scroll {
+  white-space: nowrap;
+  display: flex;
+}
+
+.filter-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 24rpx;
+  margin-right: 12rpx;
+  background: var(--bg-gray);
+  border-radius: 32rpx;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.filter-tag.active {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* 区域 */
+.section {
+  margin: var(--spacing-md);
+}
+
+.section-header {
+  margin-bottom: var(--spacing-sm);
+}
+
+.section-title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 面试卡片 */
+.interview-card {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24rpx;
+  margin-bottom: var(--spacing-sm);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+
+.interview-card:active {
+  transform: scale(0.98);
+}
+
+.interview-card.upcoming {
+  border-left: 6rpx solid var(--warning-color);
+  background: linear-gradient(90deg, #fffbe6, white);
+}
+
+.ic-left {
+  text-align: center;
+  min-width: 120rpx;
+  margin-right: 20rpx;
+}
+
+.ic-date {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ic-round {
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  color: var(--primary-color);
+  background: #e6f7ff;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  margin-top: 4rpx;
+}
+
+.ic-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ic-company {
+  display: block;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ic-position {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin: 4rpx 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ic-meta {
+  display: flex;
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.ic-result {
+  font-size: var(--font-size-xs);
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  white-space: nowrap;
+  margin-left: var(--spacing-sm);
+}
+
+.result-pending {
+  background: #fffbe6;
+  color: var(--warning-color);
+}
+
+.result-pass {
+  background: #f6ffed;
+  color: var(--success-color);
+}
+
+.result-fail {
+  background: #fff1f0;
+  color: var(--error-color);
+}
+
+.ic-arrow {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  margin-left: 8rpx;
+}
+
+/* 空状态 */
+.empty-action {
+  margin-top: var(--spacing-lg);
+}
+
+.empty-btn {
+  padding: 16rpx 48rpx;
+  border-radius: 32rpx;
+}
+
+.safe-bottom {
+  height: calc(40rpx + env(safe-area-inset-bottom));
+}

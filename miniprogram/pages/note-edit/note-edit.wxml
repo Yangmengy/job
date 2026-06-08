@@ -1,0 +1,57 @@
+<!-- 笔记编辑页 -->
+<view class="page-container">
+  <form bindsubmit="onSubmit">
+    <view class="form-section">
+      <view class="form-item">
+        <text class="form-label form-label-required">标题</text>
+        <input
+          class="form-input"
+          placeholder="笔记标题"
+          value="{{form.title}}"
+          data-field="title"
+          bindinput="onInput"
+          maxlength="100"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label form-label-required">分类</text>
+        <view class="option-group wrap">
+          <view
+            class="option-item {{form.category === item ? 'active' : ''}}"
+            wx:for="{{categories}}"
+            wx:key="*this"
+            data-field="category"
+            data-value="{{item}}"
+            bindtap="onOptionSelect"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label form-label-required">内容</text>
+        <textarea
+          class="form-textarea large"
+          placeholder="写下你想记录的内容..."
+          value="{{form.content}}"
+          data-field="content"
+          bindinput="onInput"
+          maxlength="5000"
+          auto-height
+        />
+        <text class="textarea-counter">{{form.content.length || 0}}/5000</text>
+      </view>
+    </view>
+
+    <view class="form-actions">
+      <button class="btn btn-primary form-submit-btn" formType="submit">
+        {{isEdit ? '保存修改' : '保存笔记'}}
+      </button>
+      <button wx:if="{{isEdit}}" class="btn btn-secondary form-cancel-btn" bindtap="onCancel">
+        取消
+      </button>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </form>
+</view>
